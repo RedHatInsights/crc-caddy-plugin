@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/go:1.26.5-builder@sha256:b163b5484b7b776b285d851414039ed21fc358f4249ecb2901e0f1ba2db2e9b6 AS build
+FROM registry.access.redhat.com/hi/go:1.27.5-builder@sha256:3c415ae3d7abfb97c38c218bfebdb4e2c3f9515440306aa7d13ccbe513294735 AS build
 
 WORKDIR /opt/app-root/src
 
@@ -14,7 +14,7 @@ COPY caddy/build.sh .
 
 RUN bash build.sh
 
-FROM registry.access.redhat.com/hi/caddy:latest@sha256:f4e737d9b4360c468d0b4b94b2d9e61e23f0c00317d2949eb8665b3a7fa8b63e
+FROM registry.access.redhat.com/hi/caddy:latest@sha256:d992d58d83bc6828aef7f261cab4c26d2217373c70c6312a58b6b56f0aafd1b6
 
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY candlepin-ca.pem /cas/ca.pem
